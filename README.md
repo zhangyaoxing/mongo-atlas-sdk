@@ -23,18 +23,18 @@ make pipeline   # crawl -> normalize -> generate all three SDKs
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `make install` / `uv sync` | Install dependencies |
-| `make lint` / `make format` | Run or apply ruff |
-| `make typecheck` | Run mypy in strict mode |
-| `make test` / `make coverage` | Run pytest |
-| `make check` | Run the same checks as CI |
-| `make build` | Build the generator package into `dist/` |
-| `make crawl` | Fetch all three API documents |
-| `make normalize` | Normalize all three API documents |
-| `make pygen` | Generate all three Python SDKs |
-| `make pipeline` | Run crawl, normalize and generate |
+| Command                       | Description                              |
+| ----------------------------- | ---------------------------------------- |
+| `make install` / `uv sync`    | Install dependencies                     |
+| `make lint` / `make format`   | Run or apply ruff                        |
+| `make typecheck`              | Run mypy in strict mode                  |
+| `make test` / `make coverage` | Run pytest                               |
+| `make check`                  | Run the same checks as CI                |
+| `make build`                  | Build the generator package into `dist/` |
+| `make crawl`                  | Fetch all three API documents            |
+| `make normalize`              | Normalize all three API documents        |
+| `make pygen`                  | Generate all three Python SDKs           |
+| `make pipeline`               | Run crawl, normalize and generate        |
 
 Use the CLI to work on one API at a time:
 
@@ -48,11 +48,11 @@ uv run mongo-atlas pygen --api app
 
 ## API targets
 
-| API | OpenAPI document | Version | Crawl output |
-| --- | --- | --- | --- |
-| Atlas Administration API v2 | `https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2.json` | 3.0.1 | `.data/api_docs.json` |
-| App Services Admin API v3 | `https://www.mongodb.com/docs/api/doc/atlas-app-services-admin-api-v3.json` | 3.1.0 | `.data/api_docs.app.json` |
-| Atlas Status API v2 | `https://www.mongodb.com/docs/api/doc/cloud-status.json` | 3.0.3 | `.data/api_docs.status.json` |
+| API                         | OpenAPI document                                                            | Version | Crawl output                 |
+| --------------------------- | --------------------------------------------------------------------------- | ------- | ---------------------------- |
+| Atlas Administration API v2 | `https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2.json`              | 3.0.1   | `.data/api_docs.json`        |
+| App Services Admin API v3   | `https://www.mongodb.com/docs/api/doc/atlas-app-services-admin-api-v3.json` | 3.1.0   | `.data/api_docs.app.json`    |
+| Atlas Status API v2         | `https://www.mongodb.com/docs/api/doc/cloud-status.json`                    | 3.0.3   | `.data/api_docs.status.json` |
 
 `make crawl` downloads each document and writes the raw intermediate JSON. It does not need Atlas credentials.
 
@@ -62,11 +62,11 @@ uv run mongo-atlas pygen --api app
 
 The output lives in the [pyatlassdk](https://github.com/zhangyaoxing/pyatlassdk) submodule, one package per API:
 
-| API | Package | Client | Authentication |
-| --- | --- | --- | --- |
-| Atlas Administration API v2 | `pyatlassdk.admin` | `AtlasAdminClient` | Digest keys or OAuth 2.0 |
-| App Services Admin API v3 | `pyatlassdk.app` | `AtlasAppAdminClient` | Bearer token or `login()` |
-| Atlas Status API v2 | `pyatlassdk.status` | `AtlasStatusClient` | None |
+| API                         | Package             | Client                | Authentication            |
+| --------------------------- | ------------------- | --------------------- | ------------------------- |
+| Atlas Administration API v2 | `pyatlassdk.admin`  | `AtlasAdminClient`    | Digest keys or OAuth 2.0  |
+| App Services Admin API v3   | `pyatlassdk.app`    | `AtlasAppAdminClient` | Bearer token or `login()` |
+| Atlas Status API v2         | `pyatlassdk.status` | `AtlasStatusClient`   | None                      |
 
 Current output:
 
